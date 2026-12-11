@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>Spektakl Scanner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap">
+<style>
+/* Spektakl palette: ink, paper, grey; one accent (pine). One idea per screen. */
+:root{--ink:#111214;--paper:#F7F7F5;--muted:#62656B;--line:#E4E4E0;--pine:#1F4D3A;--sage:#9FD0B4;--red:#D64541;--amber:#E2A33B;--green:#3E9B6A}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:500 15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.a{color:var(--pine)}
+h1,h2{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.98}
+h1{font-size:clamp(40px,11vw,64px)}
+h2{font-size:clamp(32px,8vw,48px)}
+.k{font-size:13px;color:var(--muted)}
+.top{position:fixed;z-index:20;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:max(18px,env(safe-area-inset-top)) 24px 14px;background:linear-gradient(var(--paper) 70%,rgba(247,247,245,0))}
+.brand{font-weight:800;font-size:15px;letter-spacing:-.02em;text-decoration:none}
+.steps{display:flex;gap:6px}
+.steps i{width:22px;height:3px;border-radius:2px;background:var(--line);transition:background .4s}
+.steps i.on{background:var(--ink)}
+.scr{min-height:100svh;padding:96px 24px calc(110px + env(safe-area-inset-bottom));display:none;max-width:560px;margin:0 auto;flex-direction:column;justify-content:center}
+.scr.on{display:flex;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 26px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:800;font-size:15px;text-decoration:none}
+.cta:active{transform:scale(.97)}
+.ghost{background:none;border:0;color:var(--muted);font-size:13px;padding:10px 0;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="./">Spektakl Scanner</a><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
+
+<style>
+.field{display:flex;gap:8px;margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 20px}
+.field input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.field .cta{height:48px;padding:0 22px}
+.try{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;min-height:40px}
+.err{color:var(--red);font-size:13px;margin-top:10px;min-height:18px}
+.promise{margin-top:36px;display:grid;gap:10px;font-size:14px;color:var(--muted)}
+.promise b{color:var(--ink);font-weight:800}
+</style>
+<section class="scr on" id="s1" aria-labelledby="t1">
+  <p class="k">Gratuit · 30 secondes · sans inscription</p>
+  <h1 id="t1" style="margin-top:12px">Votre site,<br>vu par vos clients<span class="a">.</span></h1>
+  <form class="field" id="f" novalidate>
+    <label for="url" class="k" style="position:absolute;left:-9999px">Adresse de votre site</label>
+    <input id="url" type="url" inputmode="url" autocomplete="url" placeholder="votresite.fr" aria-describedby="err">
+    <button class="cta" type="submit">Scanner</button>
+  </form>
+  <div class="err" id="err" role="alert"></div>
+  <div class="try"><span class="k">Essayer :</span><button class="chip" type="button" data-demo data-host></button></div>
+  <div class="promise">
+    <div><b>Chaque point, sa preuve.</b> Rien n'est noté sans ce qu'on a lu sur votre site.</div>
+    <div><b>Jamais contre vous.</b> Ce qu'on ne peut pas lire est exclu du score.</div>
+  </div>
+</section>
+
+<style>
+.scanlist{list-style:none;margin:28px 0 0;padding:0}
+.scanlist li{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);color:var(--muted);transition:color .3s}
+.scanlist li .d{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:11px;color:#fff}
+.scanlist li.run{color:var(--ink)}
+.scanlist li.run .d{border-color:var(--ink);border-top-color:transparent;animation:spin .8s linear infinite}
+.scanlist li.ok{color:var(--ink)}
+.scanlist li.ok .d{background:var(--pine);border-color:var(--pine)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bar{height:3px;background:var(--line);border-radius:2px;margin-top:22px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .5s}
+</style>
+<section class="scr" id="s2" aria-labelledby="t2" aria-live="polite">
+  <p class="k" id="host"></p>
+  <h2 id="t2" style="margin-top:12px">On lit votre site<br>comme un client<span class="a">.</span></h2>
+  <div class="bar"><i id="pb"></i></div>
+  <ul class="scanlist" id="sl"></ul>
+</section>
+
+<style>
+.lead{margin-top:24px;display:grid;gap:10px}
+.lead input{height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font:inherit;font-size:16px;background:#fff}
+.note{font-size:12px;color:var(--muted)}
+</style>
+<section class="scr" id="s2b" aria-labelledby="t2b">
+  <p class="k" id="host2"></p>
+  <h2 id="t2b" style="margin-top:12px">Votre rapport,<br>sous 24 h<span class="a">.</span></h2>
+  <p style="color:var(--muted);margin:14px 0 0">Ce prototype contient un exemple réel. Pour votre site, on vous envoie le rapport complet, chaque point avec sa preuve.</p>
+  <form class="lead" id="lf" novalidate>
+    <label for="em" class="k">Votre e-mail</label>
+    <input id="em" type="email" autocomplete="email" placeholder="vous@exemple.fr" aria-describedby="err2">
+    <div class="err" id="err2" role="alert"></div>
+    <button class="cta" type="submit">Recevoir mon rapport</button>
+    <p class="note">Prototype : l'envoi n'est pas encore branché.</p>
+  </form>
+  <div style="margin-top:12px"><button class="ghost" type="button" data-demo>Voir l'exemple : <span data-host></span></button></div>
+</section>
+
+<style>
+.gauge{width:100%;max-width:340px;display:block;margin:18px auto 0}
+.gauge .nd{transform-origin:150px 150px;transform:rotate(-90deg);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.score{text-align:center;margin-top:-6px}
+.score b{font-weight:900;font-size:56px;letter-spacing:-.05em}
+.score span{color:var(--muted);font-size:14px}
+.verdict{text-align:center;font-weight:800;font-size:20px;letter-spacing:-.02em;margin:10px 0 0}
+.crit{margin-top:24px}
+.crit details{border-top:1px solid var(--line)}
+.crit summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 90px 40px;align-items:center;gap:12px;padding:14px 0;cursor:pointer}
+.crit summary::-webkit-details-marker{display:none}
+.crit .b{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.crit .b i{display:block;height:100%}
+.crit .v{text-align:right;font-weight:800}
+.crit ul{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px;font-size:13px}
+.crit li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--ink)}
+.crit li em{font-style:normal;color:var(--muted);display:block}
+.x{color:var(--red);font-weight:800}.y{color:var(--pine);font-weight:800}.n{color:var(--muted)}
+.excl{margin-top:8px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.gap{margin-top:22px;background:var(--ink);color:var(--paper);border-radius:20px;padding:20px}
+.gap b{display:block;font-weight:900;font-size:24px;letter-spacing:-.03em;line-height:1.05}
+.gap p{margin:8px 0 0;color:rgba(255,255,255,.7);font-size:13px}
+</style>
+<section class="scr" id="s3" aria-labelledby="t3" style="justify-content:flex-start">
+  <p class="k" id="meta"></p>
+  <svg class="gauge" viewBox="0 0 300 170" role="img" aria-labelledby="gt"><title id="gt">Score</title>
+    <path d="M30 150 A120 120 0 0 1 112.9 35.9" fill="none" stroke="var(--red)" stroke-width="16"/>
+    <path d="M112.9 35.9 A120 120 0 0 1 220.5 52.9" fill="none" stroke="var(--amber)" stroke-width="16"/>
+    <path d="M220.5 52.9 A120 120 0 0 1 270 150" fill="none" stroke="var(--green)" stroke-width="16"/>
+    <g class="nd" id="nd"><line x1="150" y1="150" x2="150" y2="48" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/></g>
+    <circle cx="150" cy="150" r="8" fill="var(--ink)"/>
+  </svg>
+  <div class="score"><b id="sc">0</b><span id="cov"></span></div>
+  <h2 id="t3" class="verdict"></h2>
+  <div class="gap"><b id="gh"></b><p id="gs"></p></div>
+  <div class="crit" id="crit"></div>
+  <div class="excl" id="excl"></div><div class="excl" id="off" hidden></div><div class="excl" id="doubt"></div>
+  <div style="margin-top:26px;display:grid;gap:8px"><button class="cta" type="button" id="toPrev"></button></div>
+</section>
+
+<style>
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,300px));justify-content:center;gap:40px;margin-top:22px}
+.ph{position:relative;aspect-ratio:9/18.5;border-radius:34px;border:8px solid var(--ink);overflow:hidden;background:#000}
+.vp{position:absolute;left:0;top:0;width:390px;height:802px;transform-origin:0 0}
+.ph .scroll{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}
+.ph .scroll::-webkit-scrollbar{display:none}
+.ph .scroll img{display:block;width:100%}
+.ph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:var(--muted)}
+.lab b{font-weight:900;font-size:22px;letter-spacing:-.03em}
+.tog{display:none;gap:6px;justify-content:center;margin-top:18px}
+.tog button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:13px;min-height:40px}
+.tog button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(12,1fr);pointer-events:none;z-index:3}
+.tiles i{background:#000;transform:scale(0);transition:transform .45s cubic-bezier(.6,0,.4,1)}
+.tiles.go i{transform:scale(1)}
+.tiles.out i{transform:scale(0) translate(var(--tx),var(--ty))}
+.wins{margin-top:20px;display:grid;gap:8px;font-size:13px}
+.wins div{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+@media(max-width:640px){
+ .ba{grid-template-columns:minmax(0,300px)}
+ .tog{display:flex}
+ .ba>div[data-v]{display:none}.ba>div[data-v].on{display:block}
+}
+</style>
+<section class="scr" id="s4" aria-labelledby="t4" style="justify-content:flex-start;max-width:880px">
+  <p class="k" id="k4"></p>
+  <h2 id="t4" style="margin-top:12px"></h2>
+  <div id="redo" hidden>
+  <div class="tog" role="tablist"><button type="button" data-t="b" role="tab">Avant</button><button type="button" data-t="a" class="on" role="tab">Après</button></div>
+  <div class="ba">
+    <div data-v="b">
+      <div class="ph"><div class="vp"><div class="scroll"><img id="bimg" alt="Page d'accueil mobile actuelle" width="390"></div></div><div class="tiles" id="tiles"></div></div>
+      <div class="lab"><span>Avant · site actuel</span><b id="bs"></b></div>
+    </div>
+    <div data-v="a" class="on">
+      <div class="ph"><div class="vp"><iframe id="aif" title="Version repensée" loading="lazy"></iframe></div></div>
+      <div class="lab"><span>Après · <a id="afull">ouvrir en plein écran</a></span><b id="as"></b></div>
+    </div>
+  </div>
+  </div>
+  <div class="wins" id="wins"></div>
+  <div style="margin-top:26px;display:grid;gap:8px;justify-items:start">
+    <a class="cta" href="https://spektakl.design/" id="demo"></a>
+    <button class="ghost" type="button" id="again">Scanner un autre site</button>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script>
+(function(){
+var D=window.D;function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var steps=document.querySelectorAll('.steps i');
+function show(id,n){document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)});steps.forEach(function(s,k){s.classList.toggle('on',k<n)});scrollTo(0,0)}
+show('s1',1);
+var DEMO=D.host;document.title='Spektakl Scanner · '+D.name;document.querySelectorAll('[data-host]').forEach(function(e){e.textContent=DEMO});
+function norm(v){return v.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'')}
+var f=document.getElementById('f'),u=document.getElementById('url'),err=document.getElementById('err');
+u.addEventListener('input',function(){err.textContent=''});
+f.addEventListener('submit',function(e){e.preventDefault();var h=norm(u.value);
+ if(!h||!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(h)){err.textContent='Entrez l’adresse de votre site, par exemple votresite.fr';u.focus();return}
+ if(h===DEMO)scan();else{document.getElementById('host2').textContent=h;show('s2b',2)}});
+document.querySelectorAll('[data-demo]').forEach(function(b){b.onclick=function(){u.value=DEMO;scan()}});
+var lf=document.getElementById('lf'),em=document.getElementById('em'),err2=document.getElementById('err2');
+em.addEventListener('input',function(){err2.textContent=''});
+lf.addEventListener('submit',function(e){e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err2.textContent='Entrez une adresse e-mail valide';em.focus();return}
+ lf.innerHTML='<p style="font-weight:800;font-size:18px;margin:0">Noté. Rapport sous 24 h<span class="a">.</span></p><p class="note">Prototype : rien n’a été envoyé.</p>'});
+
+var L=['Lecture de la page mobile','Réserver, appeler, venir','Avis et distinctions','La carte et ses prix','Premier écran et clarté','Lisibilité pour Google et les IA'];
+function scan(){
+ document.getElementById('host').textContent=DEMO;show('s2',2);
+ var sl=document.getElementById('sl'),pb=document.getElementById('pb');sl.innerHTML=L.map(function(t){return'<li><span class="d"></span>'+t+'</li>'}).join('');
+ var li=sl.children,i=0,step=reduce?120:650;
+ (function next(){if(i>0){li[i-1].className='ok';li[i-1].firstChild.textContent='✓'}
+  if(i<li.length){li[i].className='run';pb.style.width=Math.round((i+1)/li.length*100)+'%';i++;setTimeout(next,step)}else setTimeout(report,reduce?0:500)})();
+}
+
+var C=D.crit,got=0,ver=0;C.forEach(function(c){var v=c[1]/c[2].length;c[2].forEach(function(x){if(x[0]===null)return;ver+=v;got+=v*x[0]})});
+var SCORE=Math.round(got/ver*100),COV=Math.round(ver);
+document.getElementById('meta').textContent=D.host+' · '+D.cat+' · '+D.city+' · scanné le 11 déc. 2026';
+document.getElementById('cov').textContent=' / 100 · couverture '+COV+' %';
+document.getElementById('gt').textContent='Score '+SCORE+' sur 100';
+document.getElementById('t3').innerHTML=esc(D.verdict[0])+'<br>'+esc(D.verdict[1])+'<span class="a">.</span>';
+document.getElementById('gh').textContent=D.gapHead;document.getElementById('gs').textContent=D.gapSub;
+var ex=[];C.forEach(function(c){c[2].forEach(function(x){if(x[0]===null)ex.push(x[1])})});ex.push('Vitesse (outil de mesure indisponible)');
+document.getElementById('excl').innerHTML='<b style="color:var(--ink)">Non noté</b> (on n’a pas pu le vérifier) : '+ex.map(esc).join(' · ')+'.';
+if(D.offscore){var o=document.getElementById('off');o.hidden=false;o.innerHTML='<b style="color:var(--ink)">À corriger, hors score</b> : '+D.offscore.map(esc).join(' · ')+'.'}
+document.getElementById('doubt').innerHTML='<b style="color:var(--ink)">Ce que ce scan a pu mal lire</b><br>'+D.doubt.map(esc).join('<br>');
+document.getElementById('toPrev').textContent=D.mode==='redesign'?'Voir la version repensée':'Voir les correctifs';
+function col(p){return p<40?'var(--red)':p<70?'var(--amber)':'var(--green)'}
+document.getElementById('crit').innerHTML=C.map(function(c){var v=c[1]/c[2].length,g=0,m=0;c[2].forEach(function(x){if(x[0]!==null){m+=v;g+=v*x[0]}});var p=Math.round(g/m*100);return'<details><summary><span>'+esc(c[0])+'</span><span class="b"><i style="width:'+p+'%;background:'+col(p)+'"></i></span><span class="v">'+p+'</span></summary><ul>'+c[2].map(function(x){var k=x[0]===null?'n':x[0]?'y':'x',m=x[0]===null?'—':x[0]?'✓':'✕';return'<li><span class="'+k+'">'+m+'</span><span>'+esc(x[1])+'<em>'+esc(x[2])+'</em></span></li>'}).join('')+'</ul></details>'}).join('');
+
+function report(){show('s3',3);var nd=document.getElementById('nd'),sc=document.getElementById('sc'),T=SCORE;
+ requestAnimationFrame(function(){nd.style.transform='rotate('+(-90+T*1.8)+'deg)'});
+ var t0=performance.now(),D=reduce?1:1600;(function tick(t){var k=Math.min(1,(t-t0)/D);sc.textContent=Math.round(T*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)})(t0);
+}
+document.getElementById('toPrev').onclick=function(){show('s4',4)};
+var A=D.after||{};document.getElementById('k4').textContent=D.mode==='redesign'?'La même maison, mieux racontée':'Pas de refonte : votre site fait déjà le travail';
+document.getElementById('t4').innerHTML=(D.mode==='redesign'?SCORE+' → '+A.score:'Ce qu’on corrigerait')+'<span class="a">.</span>';
+document.getElementById('demo').textContent=D.mode==='redesign'?'Réserver une démo':'Une question ? Écrivez-nous';
+document.getElementById('wins').innerHTML=(D.mode==='redesign'?A.wins:D.fixes).map(function(w){return'<div><span class="y">'+(D.mode==='redesign'?'✓':'→')+'</span><span>'+esc(w)+'</span></div>'}).join('')+(A.lost?'<div><span class="n">!</span><span style="color:var(--muted)">'+esc(A.lost)+'</span></div>':'')+(D.mode==='redesign'?'<div><span class="n">i</span><span style="color:var(--muted)">Score « après » mesuré sur le concept : couverture '+A.cov+' %, vitesse non mesurée.</span></div>':'');
+if(D.mode==='redesign'){document.getElementById('redo').hidden=false;document.getElementById('bimg').src='img/before.jpg';document.getElementById('bs').textContent=SCORE;document.getElementById('as').textContent=A.score;document.getElementById('aif').src='site/preview.html';document.getElementById('afull').href='site/preview.html'}
+document.getElementById('again').onclick=function(){u.value='';show('s1',1);u.focus()};
+
+var tiles=document.getElementById('tiles');
+for(var r=0;r<12;r++)for(var c=0;c<6;c++){var e=document.createElement('i');e.style.setProperty('--tx',((2.5-c)*40)+'%');e.style.setProperty('--ty',((5.5-r)*40)+'%');e.style.transitionDelay=(Math.abs(2.5-c)+Math.abs(5.5-r))*25+'ms';tiles.appendChild(e)}
+var V=document.querySelectorAll('.ba>div[data-v]'),TB=document.querySelectorAll('.tog button');
+function view(v){TB.forEach(function(b){b.classList.toggle('on',b.dataset.t===v)});
+ if(v==='a'&&!reduce){tiles.className='tiles go';setTimeout(function(){V.forEach(function(d){d.classList.toggle('on',d.dataset.v===v)});tiles.className='tiles'},520)}
+ else V.forEach(function(d){d.classList.toggle('on',d.dataset.v===v)})}
+TB.forEach(function(b){b.onclick=function(){view(b.dataset.t)}});
+function fit(){document.querySelectorAll('.ph').forEach(function(p){var w=p.clientWidth;if(w)p.querySelector('.vp').style.transform='scale('+(w/390)+')'})}
+var ro=new ResizeObserver(fit);document.querySelectorAll('.ph').forEach(function(p){ro.observe(p)});
+})();
+</script>
+</body>
+</html>
