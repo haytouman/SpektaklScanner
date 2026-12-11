@@ -211,7 +211,7 @@ em.addEventListener('input',function(){err2.textContent=''});
 lf.addEventListener('submit',function(e){e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err2.textContent='Entrez une adresse e-mail valide';em.focus();return}
  lf.innerHTML='<p style="font-weight:800;font-size:18px;margin:0">Noté. Rapport sous 24 h<span class="a">.</span></p><p class="note">Prototype : rien n’a été envoyé.</p>'});
 
-var L=['Lecture de la page mobile','Réserver, appeler, venir','Avis et distinctions','La carte et ses prix','Premier écran et clarté','Lisibilité pour Google et les IA'];
+var L=['Lecture de la page mobile','Réserver, appeler, venir','Avis et distinctions','La carte et ses prix','Premier écran et clarté','Confort sur mobile : pouce, lecture, longueur','Lisibilité pour Google et les IA'];
 function scan(){
  document.getElementById('host').textContent=DEMO;show('s2',2);
  var sl=document.getElementById('sl'),pb=document.getElementById('pb');sl.innerHTML=L.map(function(t){return'<li><span class="d"></span>'+t+'</li>'}).join('');
@@ -221,7 +221,7 @@ function scan(){
 }
 
 var C=D.crit,got=0,ver=0;C.forEach(function(c){var v=c[1]/c[2].length;c[2].forEach(function(x){if(x[0]===null)return;ver+=v;got+=v*x[0]})});
-var SCORE=Math.round(got/ver*100),COV=Math.round(ver);
+var W=C.reduce(function(a,c){return a+c[1]},0)+10;var SCORE=Math.round(got/ver*100),COV=Math.round(ver/W*100);
 document.getElementById('meta').textContent=D.host+' · '+D.cat+' · '+D.city+' · scanné le 11 déc. 2026';
 document.getElementById('cov').textContent=' / 100 · couverture '+COV+' %';
 document.getElementById('gt').textContent='Score '+SCORE+' sur 100';
