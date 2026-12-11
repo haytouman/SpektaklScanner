@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Cafetière Fêlée, Antibes — concept</title>
+<meta name="claude:search" content="Mobile-first redesign concept for a small French-Asian fusion restaurant in the old town of Antibes. Visitors read the promise, see Google rating and press, browse the full menu with prices and photos, and book or call from a docked button. Dark espresso tones, serif headings, full-bleed food photography. A restaurant website mock-up made as a pitch concept.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Cuisine fusion franco-asiatique faite maison au cœur du Vieil Antibes depuis 2008. Carte, prix, horaires et réservation en ligne.">
+<meta property="og:title" content="La Cafetière Fêlée — fusion franco-asiatique, Vieil Antibes">
+<meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Cafetière Fêlée",
+"url":"https://www.lacafetierefelee.com/","telephone":"+33 4 93 34 51 86",
+"address":{"@type":"PostalAddress","streetAddress":"18 rue du Marc","postalCode":"06600","addressLocality":"Antibes","addressCountry":"FR"},
+"geo":{"@type":"GeoCoordinates","latitude":43.5807172,"longitude":7.1246904},
+"servesCuisine":["Fusion franco-asiatique","Française","Asiatique"],
+"priceRange":"€€","acceptsReservations":"https://bookings.zenchef.com/results?rid=353248&pid=1001",
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"12:00","closes":"13:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday"],"opens":"19:30","closes":"21:30"}],
+"founder":[{"@type":"Person","name":"Julien Fiengo","jobTitle":"Chef"},{"@type":"Person","name":"Christine Fiengo"}],
+"foundingDate":"2008",
+"hasMenu":{"@type":"Menu","hasMenuSection":[
+{"@type":"MenuSection","name":"Les entrées","offers":{"@type":"Offer","price":"15","priceCurrency":"EUR"},"hasMenuItem":[{"@type":"MenuItem","name":"Sashimis de saumon gravelax au whisky japonais"},{"@type":"MenuItem","name":"Temakis croustillants au crabe et wakamé"},{"@type":"MenuItem","name":"Ceviche de daurade au lait de coco-curry vert"},{"@type":"MenuItem","name":"Nems de chèvre et noix","suitableForDiet":"https://schema.org/VegetarianDiet"}]},
+{"@type":"MenuSection","name":"Les spécialités","offers":{"@type":"Offer","price":"32","priceCurrency":"EUR"},"hasMenuItem":[{"@type":"MenuItem","name":"Magret au saté, polenta au lait de coco"},{"@type":"MenuItem","name":"Tataki de thon aux sésames, sauce coco-curry jaune","suitableForDiet":"https://schema.org/GlutenFreeDiet"},{"@type":"MenuItem","name":"Porc de montagne de l'Aveyron au char siu"},{"@type":"MenuItem","name":"Filet de bar rôti, risotto aux shiitakés","suitableForDiet":"https://schema.org/GlutenFreeDiet"}]},
+{"@type":"MenuSection","name":"Les classiques","offers":{"@type":"Offer","price":"29","priceCurrency":"EUR"},"hasMenuItem":[{"@type":"MenuItem","name":"Soupe thaï au lait de coco, curry Massaman"},{"@type":"MenuItem","name":"Wok aux tagliatelles de riz, sauce soja-tahini"},{"@type":"MenuItem","name":"Ramen au bouillon de bœuf"},{"@type":"MenuItem","name":"Nouilles udon sautées, sauce teriyaki"}]},
+{"@type":"MenuSection","name":"Les desserts","offers":{"@type":"Offer","price":"11","priceCurrency":"EUR"},"hasMenuItem":[{"@type":"MenuItem","name":"Coulant au chocolat noir et cœur Toblerone"},{"@type":"MenuItem","name":"Transparence de crémeux citron-yuzu"},{"@type":"MenuItem","name":"Baba au rhum, confiture de tamarin"},{"@type":"MenuItem","name":"Crème au chocolat façon liégeois","suitableForDiet":"https://schema.org/VeganDiet"},{"@type":"MenuItem","name":"Graines de chia au lait de coco","suitableForDiet":"https://schema.org/VeganDiet"}]}]}}
+</script>
+<style>
+/* VOICE warm, intimate, sure of itself: a 30-seat room in an old stone street
+   IDEA the restaurant's own carte, set like a printed menu card handed at the table
+   PICTURE their real photos, full bleed: terrace first, then the plates
+   COLOUR espresso #15110e ground, warm paper #f1e9dc ink, banquette red #c33a2f accent
+   TYPE Cormorant Garamond for names and figures, Inter for facts; LAYOUT one idea per screen, docked booking */
+:root{color-scheme:dark;--bg:#15110e;--bg2:#1f1915;--ink:#f1e9dc;--mute:#b9ab97;--line:#3a3029;--red:#c33a2f;--gold:#b89b52}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.k{font-size:13px;color:var(--gold);letter-spacing:.02em}
+.band{padding:clamp(56px,9vw,112px) max(6vw,20px)}
+.wrap{max-width:1100px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.concept{background:var(--gold);color:#1b150f;font-size:13px;text-align:center;padding:6px 12px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(6vw,20px);background:rgba(21,17,14,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:22px;font-size:14px}nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:var(--ink)}
+@media(max-width:720px){nav{display:none}}
+.hero{position:relative;min-height:calc(100svh - 92px);display:grid;align-items:end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 60%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,17,14,.55),rgba(21,17,14,0) 60%),linear-gradient(180deg,rgba(21,17,14,0) 25%,rgba(21,17,14,.78) 52%,rgba(21,17,14,.96) 88%)}
+.hero .k{color:#f0dca4;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.hero .in{position:relative;z-index:1;padding:0 max(6vw,20px) 120px;max-width:760px}
+.hero h1{font-size:clamp(40px,7vw,72px);margin:12px 0 14px}
+.hero p{color:var(--mute);margin:0;max-width:34em}
+@media(min-width:900px){.hero .in{padding-bottom:96px}}
+</style>
+<div class="concept">Concept de refonte par Spektakl · non officiel</div>
+<header>
+  <a class="brand" href="#top">La Cafetière Fêlée</a>
+  <nav aria-label="Sections"><a href="#avis">Avis</a><a href="#carte">La carte</a><a href="#maison">La maison</a><a href="#infos">Infos</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+  <img src="img/terrasse.webp" alt="La terrasse de La Cafetière Fêlée, rue du Marc, Vieil Antibes" width="795" height="795" fetchpriority="high">
+  <div class="in">
+    <div class="k">Vieil Antibes · depuis 2008</div>
+    <h1>Cuisine fusion franco-asiatique, faite maison.</h1>
+    <p>Trente couverts dans une rue discrète. Julien en cuisine, Christine en salle, chaque assiette préparée au moment.</p>
+  </div>
+</section>
+
+<style>
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:center}
+.big{font-size:clamp(88px,16vw,150px);line-height:.9}
+.stars{color:var(--red);font-size:22px;letter-spacing:6px;margin:10px 0 4px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+blockquote{margin:0 0 22px;padding-left:18px;border-left:2px solid var(--red);border-radius:0}
+blockquote p{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,3vw,28px);line-height:1.25;margin:0 0 6px}
+blockquote cite{font-style:normal;font-size:13px;color:var(--mute)}
+.more{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;text-underline-offset:4px}
+@media(max-width:760px){.proof{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="avis" aria-labelledby="avis-t">
+  <div class="wrap proof">
+    <div>
+      <h2 id="avis-t" class="k" style="font-family:Inter,sans-serif;font-size:13px">Ce qu'en disent les clients</h2>
+      <div class="serif big">4,8</div>
+      <div class="stars" aria-hidden="true">★★★★★</div>
+      <div>sur 5 · 1 217 avis Google</div>
+      <div class="badges"><span class="badge">Toque Gault&amp;Millau 2026</span><span class="badge">Maître Restaurateur</span></div>
+    </div>
+    <div>
+      <blockquote><p>“Every dish we ordered blew our minds.”</p><cite>Avis Google</cite></blockquote>
+      <blockquote><p>“Plating of every dish was amazing.”</p><cite>Avis Google</cite></blockquote>
+      <a class="more" href="https://www.google.com/maps/place/?q=place_id:ChIJNQ4n0m_VzRIRGwop2uBdBNQ">Lire les 1 217 avis sur Google →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(6vw,20px) 8px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-radius:6px}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,64px) clamp(28px,5vw,72px);margin-top:44px}
+.sec h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;margin:0 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sec h3 span{font-size:26px;color:var(--gold);white-space:nowrap}
+.sec .note{font-size:13px;color:var(--mute);margin:0 0 6px}
+.sec ul{list-style:none;margin:0;padding:0}
+.sec li{padding:12px 0;border-bottom:1px solid var(--line)}
+.sec li:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:12px;color:var(--gold);margin-left:6px;white-space:nowrap}
+.menu-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:36px;font-size:15px}
+.menu-links a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+@media(max-width:760px){.menu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="carte" aria-labelledby="carte-t" style="padding-top:clamp(56px,9vw,112px)">
+  <div class="wrap" style="padding:0 max(6vw,20px) 28px">
+    <div class="k">Entrée, plat, dessert : tout est fait maison</div>
+    <h2 id="carte-t" style="font-size:clamp(40px,6vw,60px);margin-top:10px">La carte</h2>
+  </div>
+  <div class="strip" aria-label="Photos des assiettes">
+    <figure><img src="img/sashimi.webp" alt="Sashimis de saumon gravelax au whisky japonais" loading="lazy" width="1000" height="469"><figcaption>Sashimis de saumon gravelax</figcaption></figure>
+    <figure><img src="img/tataki.webp" alt="Tataki de thon et escalope de foie gras" loading="lazy" width="1000" height="521"><figcaption>Tataki de thon</figcaption></figure>
+    <figure><img src="img/ceviche.webp" alt="Ceviche de daurade" loading="lazy" width="1000" height="469"><figcaption>Ceviche de daurade</figcaption></figure>
+    <figure><img src="img/coulant.webp" alt="Coulant au chocolat noir et Toblerone" loading="lazy" width="1000" height="469"><figcaption>Coulant chocolat-Toblerone</figcaption></figure>
+  </div>
+  <div class="wrap" style="padding:0 max(6vw,20px) clamp(56px,9vw,112px)">
+    <div class="menu" id="menu"><div class="sec"><h3>Les entrées<span>15 €</span></h3><ul><li>Sashimis de saumon gravelax au whisky japonais, mousse wasabi et sauce soja sucrée<span class="tag">Sans gluten</span></li><li>Temakis croustillants au crabe et wakamé, mangue-sweet chili et mayonnaise d&#x27;avocat au cumin</li><li>Ceviche de daurade au lait de coco-curry vert, crudités et râpé de combava<span class="tag">Sans gluten</span></li><li>Nems de chèvre et noix, cuits au four, sauce miel-moutarde<span class="tag">Végétarien</span></li></ul></div><div class="sec"><h3>Les spécialités<span>32 €</span></h3><ul><li>Magret au saté, polenta au lait de coco, pistache et cranberry, sauce passion-vin rouge</li><li>Tataki de thon aux sésames, sauce coco-curry jaune, pilaf de riz noir au dashi<span class="tag">Sans gluten</span></li><li>Porc de montagne de l&#x27;Aveyron au char siu, purée de patate douce à l&#x27;huile de truffe, sauce soja au poivre thaï</li><li>Filet de bar rôti à l&#x27;unilatéral, risotto aux shiitakés et parmesan, fumet émulsionné au curry Panang<span class="tag">Sans gluten</span></li></ul></div><div class="sec"><h3>Les classiques<span>29 €</span></h3><p class="note">Servis avec crevettes, poulet ou tofu</p><ul><li>Soupe thaï au lait de coco, curry Massaman, légumes et champignons<span class="tag">Sans gluten</span></li><li>Wok aux tagliatelles de riz, légumes croquants, cacahuètes et sauce soja-tahini<span class="tag">Sans gluten</span></li><li>Ramen au bouillon de bœuf, nouilles japonaises et œuf mollet mariné</li><li>Nouilles udon sautées aux légumes verts et champignons noirs, sauce teriyaki</li></ul></div><div class="sec"><h3>Les desserts<span>11 €</span></h3><ul><li>Coulant au chocolat noir et cœur Toblerone, mousse caramel<span class="tag">Sans gluten</span></li><li>Transparence de crémeux citron-yuzu, granola et mousse chocolat blanc</li><li>Baba au rhum, confiture de tamarin et chantilly au pandan</li><li>Crème au chocolat façon liégeois, mousse café et amandes caramélisées<span class="tag">Sans gluten · vegan</span></li><li>Graines de chia au lait de coco, compotée de banane et cacahuètes salées<span class="tag">Sans gluten · vegan</span></li></ul></div></div>
+    <div class="menu-links">
+      <a href="https://www.lacafetierefelee.com/media/carte-anglais-11-26-2.pdf">Menu in English (PDF)</a>
+      <a href="https://www.lacafetierefelee.com/media/tableau-allergenes-2.pdf">Tableau des allergènes (PDF)</a>
+      <a href="https://www.lacafetierefelee.com/nos-vins/">Vins et boissons</a>
+    </div>
+    <p style="font-size:14px;color:var(--mute);margin:18px 0 0">Pas de menu enfant.</p>
+  </div>
+</section>
+
+<style>
+.maison{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg2)}
+.maison img{width:100%;height:100%;min-height:320px;object-fit:cover;display:block}
+.maison .t{padding:clamp(40px,7vw,96px) max(6vw,20px);align-self:center}
+.maison h2{font-size:clamp(36px,5vw,54px)}
+.maison p{color:var(--mute);max-width:30em}
+@media(max-width:760px){.maison{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="maison" id="maison" aria-labelledby="maison-t">
+  <img src="img/salle.webp" alt="La salle du restaurant, mur de pierre et banquette rouge" loading="lazy" width="1000" height="599">
+  <div class="t">
+    <div class="k">La maison</div>
+    <h2 id="maison-t" style="margin:12px 0 18px">Julien en cuisine.<br>Christine en salle.</h2>
+    <p>Le chef Julien Fiengo, Maître Restaurateur, cuisine seul : entrées, plats et desserts, tout est fait maison et dressé au moment. Christine vous reçoit. Comptez le temps d'un vrai repas.</p>
+  </div>
+</section>
+
+<style>
+.infos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.infos h3{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:var(--gold);margin:0 0 10px}
+.infos .serif{font-size:28px;line-height:1.3}
+.infos p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.infos a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
+@media(max-width:860px){.infos{grid-template-columns:minmax(0,1fr)}}
+footer{padding:28px max(6vw,20px) 120px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="infos" aria-labelledby="infos-t">
+  <div class="wrap">
+    <h2 id="infos-t" style="font-size:clamp(36px,5vw,54px);margin-bottom:36px">Venir</h2>
+    <div class="infos">
+      <div><h3>Horaires</h3><div class="serif">Mardi – vendredi<br>12h – 13h30<br>19h30 – 21h30</div><p>Fermé samedi, dimanche et lundi.</p></div>
+      <div><h3>Adresse</h3><div class="serif">18 rue du Marc<br>06600 Antibes</div><a href="https://www.google.com/maps/dir/?api=1&destination=43.5807172,7.1246904">Itinéraire →</a></div>
+      <div><h3>Réservation</h3><div class="serif">04 93 34 51 86</div><p>Table annulée après 15 minutes de retard sans nouvelles.</p><a href="https://bookings.zenchef.com/results?rid=353248&pid=1001">Réserver en ligne →</a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  © La Cafetière Fêlée · 18 rue du Marc, Antibes ·
+  <a href="https://www.instagram.com/La_Cafetiere_Felee/">Instagram</a> ·
+  <a href="https://www.facebook.com/lacafetierefelee">Facebook</a><br>
+  Concept de refonte non officiel, réalisé par Spektakl à partir des contenus publics du restaurant.
+</footer>
+
+<style>
+.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:10;display:flex;gap:8px;width:min(92vw,440px)}
+.dock a{display:flex;align-items:center;justify-content:center;height:52px;border-radius:26px;text-decoration:none;font-size:16px;font-weight:500}
+.dock .book{flex:1;background:var(--red);color:#fff}
+.dock .call{width:52px;flex:none;background:var(--ink);color:var(--bg)}
+.dock a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+<div class="dock">
+  <a class="book" href="https://bookings.zenchef.com/results?rid=353248&pid=1001">Réserver une table</a>
+  <a class="call" href="tel:+33493345186" aria-label="Appeler le 04 93 34 51 86"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+</div>
+
+</body>
+</html>
