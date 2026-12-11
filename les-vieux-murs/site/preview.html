@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<title>Les Vieux Murs</title>
+<meta name="description" content="Restaurant méditerranéen sur les remparts du Vieil Antibes, face à la mer. Carte, prix, horaires et réservation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800;900&display=swap">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Les Vieux Murs", "url": "https://lesvieuxmurs.com/", "telephone": "+33 4 93 34 06 73", "address": {"@type": "PostalAddress", "streetAddress": "25 promenade Amiral de Grasse", "postalCode": "06600", "addressLocality": "Antibes", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.579993, "longitude": 7.12788}, "servesCuisine": ["Méditerranéenne", "Française"], "acceptsReservations": "https://bookings.zenchef.com/results?rid=352343", "hasMenu": {"@type": "Menu", "url": "https://lesvieuxmurs.com/la-carte"}}</script>
+<style>
+/* Spektakl palette: ink, paper, grey; one accent (pine) */
+:root{--ink:#111214;--paper:#F7F7F5;--muted:#62656B;--pine:#1F4D3A;--sage:#9FD0B4}
+*{box-sizing:border-box}
+html{scroll-snap-type:y mandatory;background:var(--ink)}
+body{margin:0 auto;max-width:480px;background:var(--ink);color:#fff;font:500 14px/1.4 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.a{color:var(--sage)}
+/* one theme = one full-screen story; photos swipe left/right */
+.st{position:relative;height:100svh;min-height:560px;scroll-snap-align:start;overflow:hidden;background:#000}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track>img,.sl{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always}
+.track>img,.sl>img{object-fit:cover}
+.sl{position:relative}
+.sl>img{position:absolute;inset:0;width:100%;height:100%}
+.st::before{content:"";position:absolute;z-index:1;inset:0 0 auto 0;height:120px;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,0));pointer-events:none}
+.st::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:60%;background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,0));pointer-events:none}
+.cap{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(100px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transform:translateY(12px);transition:opacity .5s ease .3s,transform .6s cubic-bezier(.2,.7,.2,1) .3s}
+.st.in .cap{opacity:1;transform:none}
+.cap a{pointer-events:auto;border-bottom:1px solid rgba(255,255,255,.4)}
+h1,h2{margin:0;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.045em}
+h1{font-weight:900;font-size:clamp(34px,10.5vw,42px)}
+.cap p{margin:10px 0 0;font-size:14px;color:rgba(255,255,255,.75)}
+.brand{position:fixed;z-index:10;left:max(24px,calc(50% - 216px));top:max(22px,env(safe-area-inset-top));font-weight:800;font-size:15px;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.tag{position:fixed;z-index:10;right:max(24px,calc(50% - 216px));top:max(24px,env(safe-area-inset-top));font-size:11px;color:rgba(255,255,255,.6);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.nav{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;background:none;color:#fff;opacity:.7;cursor:pointer;filter:drop-shadow(0 1px 6px rgba(0,0,0,.45));transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+.nav:hover{opacity:1}
+.nav[hidden]{display:grid;opacity:0;pointer-events:none}
+.prev{left:6px}.next{right:6px}
+.dots{position:absolute;z-index:3;left:24px;right:24px;top:calc(64px + env(safe-area-inset-top));display:flex;gap:4px}
+.dots i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.3);transition:background .3s}
+.dots i.on{background:#fff}
+/* text slides: the carte, the reviews */
+.sl.txt>img{filter:brightness(.38)}
+.sl .in{position:absolute;z-index:2;left:24px;right:24px;bottom:calc(100px + env(safe-area-inset-bottom))}
+.sl .k{font-size:12px;color:rgba(255,255,255,.65);margin:0 0 10px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price span{font-weight:800;font-size:24px;letter-spacing:-.03em;color:var(--sage)}
+.sl ul{list-style:none;margin:16px 0 0;padding:0}
+.sl li{padding:9px 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;line-height:1.35;color:rgba(255,255,255,.9)}
+.sl li small{display:block;font-size:11px;color:var(--sage);margin-top:2px}
+.sl blockquote{margin:0;font-weight:800;font-size:30px;line-height:1.08;letter-spacing:-.04em}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px}
+.links a{border-bottom:1px solid rgba(255,255,255,.35);padding:4px 0}
+.dock{position:fixed;z-index:10;left:50%;width:min(448px,calc(100% - 32px));transform:translate(-50%,140%);bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:8px;animation:dock .9s cubic-bezier(.2,.8,.2,1) 1.2s forwards}
+@keyframes dock{to{transform:translate(-50%,0)}}
+.book{flex:1;display:flex;flex-direction:column;justify-content:center;height:56px;padding:0 22px;border-radius:999px;background:var(--paper);color:var(--ink);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.book b{font-weight:800;font-size:15px;letter-spacing:-.01em}
+.book small{font-size:12px;color:var(--muted)}
+.call{flex:0 0 56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--pine);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.book:active,.call:active{transform:scale(.97)}
+.book:focus-visible,.call:focus-visible,.nav:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dock{transform:translate(-50%,0)}.cap{opacity:1;transform:none}}
+
+.sl.ink{background:var(--ink)}.sl.ink::after{display:none}
+.sl.paper{background:var(--paper);color:var(--ink)}.sl.paper .k{color:var(--muted)}.sl.paper li{color:var(--ink);border-color:rgba(0,0,0,.1)}
+.st:has(.sl.paper.on)::after{opacity:0}
+.big{font-weight:900;font-size:clamp(40px,12vw,56px);letter-spacing:-.05em;line-height:.95}
+.facts{display:flex;gap:18px;margin-top:16px;font-size:13px;color:inherit;opacity:.8}
+.facts b{display:block;font-weight:800;font-size:20px;letter-spacing:-.02em;opacity:1}
+.note2{font-size:11px;opacity:.7;margin-top:8px}
+</style>
+</head>
+<body>
+<section class="st" aria-label="La maison">
+<div class="track">
+<img src="img/terrasse.webp" alt="La terrasse sur les remparts, face à la mer" loading="lazy" decoding="async" style="object-position:50% 40%">
+<img src="img/salle.webp" alt="La salle voûtée et ses lustres" loading="lazy" decoding="async">
+<img src="img/veranda.webp" alt="La véranda, vue mer" loading="lazy" decoding="async">
+</div>
+<div class="cap"><h1>Sur les remparts,<br>face à la mer<span class="a">.</span></h1><p>Cuisine méditerranéenne · Vieil Antibes</p></div>
+</section>
+<section class="st" aria-label="Avis">
+<div class="track">
+<div class="sl txt"><img src="img/chef.webp" alt="" loading="lazy" decoding="async"><div class="in"><h2 class="big">Gault&amp;Millau<br>12/20<span class="a">.</span></h2><p class="k" style="margin-top:12px">Chef Stéphane Arnal · 4,0/5 sur 1 073 avis Google</p></div></div>
+<div class="sl txt"><img src="img/salle.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">Avis Google</p><blockquote>“The most spectacular bouillabaisse I’ve ever had<span class="a">.</span>”</blockquote><div class="links"><a href="https://www.google.com/maps/place/?q=place_id:ChIJe1F69XDVzRIR2R4Rhl7gVK4">Lire les 1 073 avis</a></div></div></div>
+</div>
+</section>
+<section class="st" aria-label="La carte">
+<div class="track">
+<div class="sl txt"><img src="img/farcis.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">La carte</p><h2 class="price">Entrées <span>18 – 29 €</span></h2><ul><li>Gratinée à l’oignon · 18</li><li>Petits farcis · 19</li><li>Soupe de poissons de roche, rouille · 20</li><li>Foie gras mi-cuit, chutney pommes-poires · 29</li></ul></div></div>
+<div class="sl txt"><img src="img/fleurs.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">La carte</p><h2 class="price">Pâtes <span>28 – 60 €</span></h2><ul><li>Raviolis maison à la daube · 28</li><li>Linguines au pistou · 30</li><li>Linguine bolognaise · 35</li><li>Linguines flambées à la grappa, dans la meule de parmesan, pour deux · 60</li></ul></div></div>
+<div class="sl txt"><img src="img/veranda.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">La carte</p><h2 class="price">La pêche <span>29 – 120 €</span></h2><ul><li>Estocafic, plat niçois · 29</li><li>Poisson sauvage du moment · 35</li><li>Bouillabaisse « LVM » · 68</li><li>Pêche du jour cuite au four · 120</li></ul></div></div>
+<div class="sl txt"><img src="img/dessert.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">La carte</p><h2 class="price">Viandes <span>32 – 120 €</span></h2><ul><li>Lapin farci aux blettes · 32</li><li>Tournedos de veau, tartelette forestière · 38</li><li>Filet de bœuf grillé · 39</li><li>Côte de bœuf pour deux · 120</li></ul><div class="links"><a href="https://lesvieuxmurs.com/la-carte">Toute la carte</a><a href="https://lesvieuxmurs.com/les-menus">Les menus</a></div></div></div>
+</div>
+</section>
+<section class="st" aria-label="Le chef">
+<div class="track">
+<img src="img/chef.webp" alt="Le chef Stéphane Arnal en cuisine" loading="lazy" decoding="async">
+<img src="img/fleurs.webp" alt="Une assiette fleurie" loading="lazy" decoding="async">
+</div>
+<div class="cap"><h2>Stéphane Arnal,<br>en cuisine<span class="a">.</span></h2><p>Une cuisine de saison · des plats sans concession</p></div>
+</section>
+<section class="st" aria-label="Venir">
+<div class="track">
+<img src="img/terrasse.webp" alt="La terrasse" loading="lazy" decoding="async" style="object-position:50% 70%">
+</div>
+<div class="cap"><h2>Midi 12 h – 14 h.<br>Soir 19 h – 21 h<span class="a">.</span></h2><p><a href="https://www.google.com/maps/search/?api=1&amp;query=25+promenade+Amiral+de+Grasse+Antibes">25 promenade Amiral de Grasse</a> · voiturier<br><span style="font-size:11px">Hiver : fermé dimanche et lundi soir, selon le site · à confirmer avec le restaurant</span></p></div>
+</section>
+<a class="brand" href="#">Les Vieux Murs</a>
+<span class="tag">Concept Spektakl · non officiel</span>
+<nav class="dock" aria-label="Réserver ou appeler">
+<a class="book" href="https://bookings.zenchef.com/results?rid=352343" target="_blank" rel="noopener"><b>Réserver une table</b><small>Voiturier sur place</small></a>
+<a class="call" href="tel:+33493340673" aria-label="Appeler le 04 93 34 06 73"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg></a>
+</nav>
+<script>
+(function(){
+var ar='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+var stories=[];
+document.querySelectorAll('.st').forEach(function(s){
+ var t=s.querySelector('.track'),n=t.children.length;
+ s.classList.toggle('one',n<2);
+ var dots=null,pv=null,nx=null,timer=null,touched=false;
+ if(n>1){
+  dots=document.createElement('div');dots.className='dots';dots.innerHTML=new Array(n+1).join('<i></i>');s.appendChild(dots);
+  pv=document.createElement('button');pv.className='nav prev';pv.setAttribute('aria-label','Précédent');pv.innerHTML=ar;
+  nx=document.createElement('button');nx.className='nav next';nx.setAttribute('aria-label','Suivant');nx.innerHTML=ar.replace('M15 5l-7 7 7 7','M9 5l7 7-7 7');
+  s.appendChild(pv);s.appendChild(nx);
+ }
+ function idx(){return Math.round(t.scrollLeft/t.clientWidth)}
+ function paint(){if(n<2)return;var i=idx();pv.hidden=i<=0;nx.hidden=i>=n-1;[].forEach.call(dots.children,function(d,k){d.className=k===i?'on':''})}
+ function go(d){var i=Math.max(0,Math.min(n-1,idx()+d));t.scrollTo({left:i*t.clientWidth,behavior:'smooth'})}
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+ function play(){if(n<2||touched||timer)return;timer=setInterval(function(){if(idx()>=n-1){stop();return}go(1)},s.getAttribute('aria-label')==='La carte'?6000:3200)}
+ t.addEventListener('scroll',paint,{passive:true});paint();
+ if(n>1){pv.onclick=function(){touched=true;stop();go(-1)};nx.onclick=function(){touched=true;stop();go(1)};}
+ t.addEventListener('pointerdown',function(){touched=true;stop()});t.addEventListener('touchstart',function(){touched=true;stop()},{passive:true});
+ stories.push({el:s,play:play,stop:stop});
+});
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var st=stories.filter(function(x){return x.el===e.target})[0];if(e.intersectionRatio>=.6){if(!reduce)st.play();e.target.classList.add('in')}else st.stop();});},{threshold:[0,.6]});
+stories.forEach(function(x){io.observe(x.el)});
+})();
+</script>
+</body>
+</html>
