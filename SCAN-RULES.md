@@ -33,3 +33,12 @@ Mobile comfort (measured in a 390 × 844 frame, after lazy load):
 - Clear top (fixed bars ≤ 15 % of the screen, no blocking window)
 Thresholds are proposals, parked with the weights.
 Bands: red < 40 · amber 40–69 · green ≥ 70.
+
+## Building the after (concepts)
+- Photos that are low resolution or not up to standard (under ~800 px wide, square crops from social media): never stretch them full screen.
+  Crop and zoom on the subject, place the photo over the top ~2/3 of the screen at full brightness, fade it into a light grey background (#ECECE9), and set the text in black below.
+  Upscale at most 2×, with light sharpening, and ask the business for the originals.
+- High-quality photos and videos: full screen, with a soft gradient only behind the text. Never darken the whole photo.
+- Text over a busy photo (e.g. menus): grey out only the text area, with a gradient towards the top.
+- Videos with text burned in: play only the part without text.
+- Leave space between the photo and the text block; keep the title at the same height from one slide to the next.
