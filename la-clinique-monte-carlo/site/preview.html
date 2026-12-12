@@ -65,7 +65,7 @@ h1{font-weight:900;font-size:clamp(34px,10.5vw,42px)}
 .book:focus-visible,.call:focus-visible,.nav:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.dock{transform:translate(-50%,0)}.cap{opacity:1;transform:none}}
 
-/*FIX14*/.sl.top{background:#111214}.sl.top>img{height:74%;bottom:auto;object-position:60% 40%;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent);mask-image:linear-gradient(to bottom,#000 72%,transparent)}.sl.txt.menu::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:62%;-webkit-backdrop-filter:grayscale(1) brightness(.72);backdrop-filter:grayscale(1) brightness(.72);background:linear-gradient(to top,rgba(70,70,70,.55),rgba(70,70,70,.35) 55%,rgba(70,70,70,0));-webkit-mask-image:linear-gradient(to top,#000 60%,transparent);mask-image:linear-gradient(to top,#000 60%,transparent)}.sl.vid{background:#111214}.sl.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sl.txt>img{filter:none}.st::after{height:55%;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,0) 100%)}.dots{left:24px;right:auto;top:calc(48px + env(safe-area-inset-top));gap:3px}.dots i{flex:0 0 12px;width:12px;height:2px}.track>video{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}.sq{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0 0 20px}.sl.ink .sq+.k{margin-top:0}.k,.note2,.facts,.facts div,.links,.dock small,.book small{font-size:14px!important}.links a,.cap p a,.copy p a{display:inline-block;padding:12px 0}
+/*FIX14*/.sl.top{background:#ECECE9;color:#111214}.sl.top .k{color:#5f6360!important}.sl.top h2{color:#111214}.sl.top .links a{color:#111214;border-color:rgba(0,0,0,.25)}.sl.top>img{height:66%;bottom:auto;object-position:60% 40%;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent);mask-image:linear-gradient(to bottom,#000 78%,transparent)}.sl.top.team>img{height:58%;object-position:50% 30%}.sl.top>img[src*=plateau]{object-position:28% 40%}.st:has(.sl.top.on)::after{opacity:0}.sl.txt.menu::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:62%;-webkit-backdrop-filter:grayscale(1) brightness(.72);backdrop-filter:grayscale(1) brightness(.72);background:linear-gradient(to top,rgba(70,70,70,.55),rgba(70,70,70,.35) 55%,rgba(70,70,70,0));-webkit-mask-image:linear-gradient(to top,#000 60%,transparent);mask-image:linear-gradient(to top,#000 60%,transparent)}.sl.vid{background:#111214}.sl.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.sl.txt>img{filter:none}.st::after{height:55%;background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 40%,rgba(0,0,0,0) 100%)}.dots{left:24px;right:auto;top:calc(48px + env(safe-area-inset-top));gap:3px}.dots i{flex:0 0 12px;width:12px;height:2px}.track>video{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}.sq{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin:0 0 20px}.sl.ink .sq+.k{margin-top:0}.k,.note2,.facts,.facts div,.links,.dock small,.book small{font-size:14px!important}.links a,.cap p a,.copy p a{display:inline-block;padding:12px 0}
 
 .sl.ink{background:var(--ink)}.sl.ink::after{display:none}
 .sl.paper{background:var(--paper);color:var(--ink)}.sl.paper .k{color:var(--muted)}.sl.paper li{color:var(--ink);border-color:rgba(0,0,0,.1)}
@@ -93,13 +93,13 @@ h1{font-weight:900;font-size:clamp(34px,10.5vw,42px)}
 <section class="st" aria-label="Soins">
 <div class="track">
 <div class="sl txt top"><img src="img/laser-soin-hd.jpg" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">Médecine esthétique et régénérative</p><h2>Lasers, peau,<br>régénération<span class="a">.</span></h2></div></div>
-<div class="sl ink"><div class="in"><img class="sq" src="img/plateau.jpg" alt="Une équipe au bloc, autour d’un laser" loading="lazy" decoding="async"><p class="k">Un plateau technique, trois spécialités</p><h2>Chirurgie esthétique,<br>yeux, cheveux<span class="a">.</span></h2><div class="links"><a href="https://lacliniquemontecarlo.com/chirurgie-refractive-des-yeux/tarifs/">Tarifs chirurgie des yeux</a></div></div></div>
+<div class="sl txt top"><img src="img/plateau-hd.jpg" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">Un plateau technique, trois spécialités</p><h2>Chirurgie esthétique,<br>yeux, cheveux<span class="a">.</span></h2><div class="links"><a href="https://lacliniquemontecarlo.com/chirurgie-refractive-des-yeux/tarifs/">Tarifs chirurgie des yeux</a></div></div></div>
 <div class="sl txt"><img src="img/cabine.webp" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">Greffe de cheveux</p><h2>Greffe et<br>booster capillaire<span class="a">.</span></h2></div></div>
 </div>
 </section>
 <section class="st" aria-label="L’équipe">
 <div class="track">
-<div class="sl ink"><div class="in"><img class="sq" src="img/equipe.jpg" alt="L’équipe de la clinique" loading="lazy" decoding="async"><p class="k">Les fondateurs</p><h2>Dr Philippe Berros<span class="a">,</span></h2><p class="k" style="margin:4px 0 12px">chirurgien ophtalmologue</p><h2>Dr Enrica Segond-Romeo<span class="a">.</span></h2><p class="k" style="margin-top:4px">chirurgienne esthétique et plastique</p></div></div>
+<div class="sl txt top team"><img src="img/equipe-hd.jpg" alt="" loading="lazy" decoding="async"><div class="in"><p class="k">Les fondateurs</p><h2>Dr Philippe Berros<span class="a">,</span></h2><p class="k" style="margin:4px 0 12px">chirurgien ophtalmologue</p><h2>Dr Enrica Segond-Romeo<span class="a">.</span></h2><p class="k" style="margin-top:4px">chirurgienne esthétique et plastique</p></div></div>
 </div>
 </section>
 <section class="st" aria-label="Venir">
@@ -141,6 +141,8 @@ var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var st=stories.filter(function(x){return x.el===e.target})[0];if(e.intersectionRatio>=.6){if(!reduce)st.play();e.target.classList.add('in')}else st.stop();});},{threshold:[0,.6]});
 stories.forEach(function(x){io.observe(x.el)});
 })();
+
+/*MARKON*/document.querySelectorAll('.track').forEach(function(t){function m(){var i=Math.round(t.scrollLeft/t.clientWidth);[].forEach.call(t.children,function(c,k){c.classList.toggle('on',k===i)})}t.addEventListener('scroll',m,{passive:true});m()});
 </script>
 </body>
 </html>
