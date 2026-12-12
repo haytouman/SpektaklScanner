@@ -151,7 +151,7 @@ h2{font-size:clamp(32px,8vw,48px)}
 .ph .scroll img{display:block;width:100%}
 .ph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .lab{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:var(--muted)}
-.lab b{font-weight:900;font-size:22px;letter-spacing:-.03em}
+.lab b{font-weight:900;font-size:22px;letter-spacing:-.03em}.lab b small{font-size:13px;font-weight:600;letter-spacing:0;margin-left:2px;opacity:.75}
 .tog{display:none;gap:6px;justify-content:center;margin-top:18px}
 .tog button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:13px;min-height:40px}
 .tog button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -244,7 +244,7 @@ var A=D.after||{};document.getElementById('k4').textContent=D.mode==='redesign'?
 document.getElementById('t4').innerHTML=(D.mode==='redesign'?SCORE+' → '+A.score:'Ce qu’on corrigerait')+'<span class="a">.</span>';
 document.getElementById('demo').textContent=D.mode==='redesign'?'Réserver une démo':'Une question ? Écrivez-nous';
 document.getElementById('wins').innerHTML=(D.mode==='redesign'?A.wins:D.fixes).map(function(w){return'<div><span class="y">'+(D.mode==='redesign'?'✓':'→')+'</span><span>'+esc(w)+'</span></div>'}).join('')+(A.lost?'<div><span class="n">!</span><span style="color:var(--muted)">'+esc(A.lost)+'</span></div>':'')+(D.mode==='redesign'?'<div><span class="n">i</span><span style="color:var(--muted)">Score « après » mesuré sur le concept : couverture '+A.cov+' %, vitesse non mesurée.</span></div>':'');
-if(D.mode==='redesign'){document.getElementById('redo').hidden=false;document.getElementById('bimg').src='img/before.jpg';document.getElementById('bs').textContent=SCORE;document.getElementById('as').textContent=A.score;document.getElementById('aif').src='site/preview.html';document.getElementById('afull').href='site/preview.html'}
+if(D.mode==='redesign'){document.getElementById('redo').hidden=false;document.getElementById('bimg').src='img/before.jpg';function sc(id,v){var e=document.getElementById(id);e.innerHTML=v+'<small>/100</small>';e.style.color=v<40?'var(--red)':v<70?'var(--amber)':'var(--green)'}sc('bs',SCORE);sc('as',A.score);document.getElementById('aif').src='site/preview.html';document.getElementById('afull').href='site/preview.html'}
 document.getElementById('again').onclick=function(){u.value='';show('s1',1);u.focus()};
 
 var tiles=document.getElementById('tiles');
