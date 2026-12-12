@@ -254,7 +254,7 @@ function view(v){TB.forEach(function(b){b.classList.toggle('on',b.dataset.t===v)
  if(v==='a'&&!reduce){tiles.className='tiles go';setTimeout(function(){V.forEach(function(d){d.classList.toggle('on',d.dataset.v===v)});tiles.className='tiles'},520)}
  else V.forEach(function(d){d.classList.toggle('on',d.dataset.v===v)})}
 TB.forEach(function(b){b.onclick=function(){view(b.dataset.t)}});
-function fit(){document.querySelectorAll('.ph').forEach(function(p){var w=p.clientWidth;if(w)p.querySelector('.vp').style.transform='scale('+(w/390)+')'})}
+function fit(){document.querySelectorAll('.ph').forEach(function(p){var w=p.clientWidth;if(w){var v=p.querySelector('.vp');v.style.height=(p.clientHeight*390/w)+'px';v.style.transform='scale('+(w/390)+')'}})}
 var ro=new ResizeObserver(fit);document.querySelectorAll('.ph').forEach(function(p){ro.observe(p)});
 })();
 </script>
