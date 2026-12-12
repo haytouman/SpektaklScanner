@@ -211,7 +211,7 @@ em.addEventListener('input',function(){err2.textContent=''});
 lf.addEventListener('submit',function(e){e.preventDefault();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value.trim())){err2.textContent='Entrez une adresse e-mail valide';em.focus();return}
  lf.innerHTML='<p style="font-weight:800;font-size:18px;margin:0">Noté. Rapport sous 24 h<span class="a">.</span></p><p class="note">Prototype : rien n’a été envoyé.</p>'});
 
-var L=['Lecture de la page mobile','Réserver, appeler, venir','Avis et distinctions','La carte et ses prix','Premier écran et clarté','Confort sur mobile : pouce, lecture, longueur','Lisibilité pour Google et les IA'];
+var L=['Lecture de la page mobile','Réserver, appeler, venir','Avis et distinctions','La carte et ses prix','Écran premium et clarté','Confort sur mobile : pouce, lecture, longueur','Lisibilité pour Google et les IA'];
 function scan(){
  document.getElementById('host').textContent=DEMO;show('s2',2);
  var sl=document.getElementById('sl'),pb=document.getElementById('pb');sl.innerHTML=L.map(function(t){return'<li><span class="d"></span>'+t+'</li>'}).join('');
