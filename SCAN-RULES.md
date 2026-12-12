@@ -15,9 +15,10 @@ Fix real problems for real visitors. Help the business, not sell Spektakl.
 ## Self-critical checks (mandatory before scoring)
 - Re-check every "missing" finding on the live page at true phone width (375 px), after scrolling to load lazy content.
 - A button counts as visible only if it is on top at its on-screen position (not inside a closed menu or behind a modal).
+- Dynamic blocks (reviews, maps, booking widgets) are scored only after they load: wait, scroll them into view, and accept cookies in a clean session. A block that did not load for the scan is excluded, never reported as broken (correction: Maison de Bacon reviews block, wrongly flagged on 11 Dec. 2026).
 - Do not trust summaries from a secondary model or tool: confirm in the DOM or on a screenshot.
 - List, per site, what the scan may have got wrong.
-- Corrections are published, not hidden (e.g. La Cafetière Fêlée 41 → 53 after finding the text menu; Maison de Bacon 86 → 74 and Ultimate Provence 72 → 67 after adding « Confort mobile »).
+- Corrections are published, not hidden (e.g. La Cafetière Fêlée 41 → 53 after finding the text menu; Maison de Bacon 86 → 74 and Ultimate Provence 72 → 67 after adding « Confort mobile »; Maison de Bacon 74 → 83 after removing the reviews-block finding).
 - Our own concepts are measured with the same checks. They failed « Texte lisible » at first (12 px labels): fixed to 14 px before scoring.
 
 ## Rubric v2 (weights parked for approval)
